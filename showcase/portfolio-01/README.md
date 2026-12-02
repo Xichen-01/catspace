@@ -1,0 +1,4 @@
+# Portfolio Template 01 — Reading Room
+A portfolio demonstration, not a new brand or a real personal profile. Two actual existing CATSPACE experiments are selected as case-study content: VESPER and the V4 observatory. Both use preexisting repository assets; no new generated backgrounds or private information.
+The portfolio has an editorial opening, a project reading room, independently styled project plates, linked design notes, a modal work index and actual links to working experiments. Keyboard navigation and reduced motion are included. Content is declared in app.js; the CSS can be adapted to a client brand.
+Scope: first integrated portfolio prototype, not a final commercial design. JavaScript syntax parsed before commit. Hosted browser visual and interaction tests are still required. No new dependencies, no build step. Existing showcases are untouched.
