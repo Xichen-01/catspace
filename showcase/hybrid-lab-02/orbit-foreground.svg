@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice"><defs>
+<linearGradient id="metal" x1="0" y1="0" x2="1" y2=".25"><stop stop-color="#121c2c"/><stop offset=".28" stop-color="#647a90"/><stop offset=".36" stop-color="#ced7dd"/><stop offset=".43" stop-color="#5c7088"/><stop offset=".75" stop-color="#202f41"/><stop offset="1" stop-color="#0e1726"/></linearGradient>
+<linearGradient id="edge" x2="1" y2="1"><stop stop-color="#e0e9e8"/><stop offset=".5" stop-color="#b3c7dc"/><stop offset="1" stop-color="#40526b"/></linearGradient>
+<linearGradient id="floor" x2="0" y2="1"><stop stop-color="#617589"/><stop offset="1" stop-color="#101a29"/></linearGradient></defs>
+<!-- Transparent aperture: the inner boundary crosses the moving central object. -->
+<path d="M1600 0H1330C1450 160 1453 337 1345 472C1224 626 1031 698 818 746L910 838C1179 783 1450 666 1600 508Z" fill="url(#metal)"/>
+<path d="M1330 0C1450 160 1453 337 1345 472C1224 626 1031 698 818 746" fill="none" stroke="url(#edge)" stroke-width="8"/>
+<path d="M1390 0C1517 181 1500 370 1380 523C1260 672 1090 738 876 785" fill="none" stroke="#a5bacb" stroke-width="2" opacity=".7"/>
+<path d="M1457 0C1570 198 1548 400 1420 565C1290 725 1126 781 910 838" fill="none" stroke="#142234" stroke-width="15"/>
+<path d="M1600 670L1170 797L1010 1000H1600Z" fill="url(#floor)"/><path d="M1600 670L1170 797L1010 1000" fill="none" stroke="#b2c6d5" stroke-width="3"/>
+<g fill="none" stroke="#d0dae2" opacity=".45"><path d="M1495 741l-192 259M1555 718l-109 282M1600 827l-451 126M1600 909l-310 91"/></g><g stroke="#d9e6ef" stroke-width="3" opacity=".7"><path d="M1400 114l38 8M1455 251l34 2M1437 401l34 13M1356 546l27 27M1232 650l18 35M1090 721l11 35"/></g></svg>

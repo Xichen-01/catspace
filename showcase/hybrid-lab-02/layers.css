@@ -1,0 +1,11 @@
+/* Layer composition: background 0, tint 1, rear title 2, object 3, foreground 4, near title 5, information 6. */
+.scene{--fgx:0px;--fgy:0px;--fgscale:1;--fgshift:0px}
+.stage-index,.chapter,.copy,.bottom{z-index:6}.front-title{z-index:5}.foreground{position:absolute;inset:-7%;width:114%;height:114%;object-fit:cover;object-position:50% 50%;z-index:4;transform:translate3d(calc(var(--fgx) + var(--fgshift)),var(--fgy),0) scale(var(--fgscale));pointer-events:none;transform-origin:center;filter:drop-shadow(-14px 8px 24px #0003)}
+.scene[data-scene="garden"] .foreground{filter:drop-shadow(-9px 7px 16px #20342525)}
+.scene[data-scene="garden"] .back-title{left:auto;right:var(--pad);top:17%;font-family:Georgia,serif;font-style:italic;letter-spacing:-.075em;transform:translateX(calc(var(--p)*6vw))}
+.scene[data-scene="garden"] .front-title{right:auto;left:var(--pad);bottom:30%;font-family:Georgia,serif;font-style:normal;font-size:clamp(66px,12vw,185px)}
+.scene[data-scene="garden"] .copy{left:auto;right:var(--pad);text-align:right;max-width:min(300px,40vw);color:#18281c;background:#e8e4d4c4;padding:12px}
+.scene[data-hide-image="true"] picture,.scene[data-hide-image="true"] .tint,.scene[data-hide-back="true"] .back-title,.scene[data-hide-object="true"] canvas,.scene[data-hide-object="true"] .fallback,.scene[data-hide-foreground="true"] .foreground,.scene[data-hide-front="true"] .front-title{visibility:hidden}
+.layers{border:1px solid #ffffff40;display:flex;flex-wrap:wrap;gap:8px 14px;padding:12px;margin:0 0 8px;font-size:12px}.layers label{display:flex;align-items:center;gap:5px;min-height:32px}.layers legend{padding:0 6px;color:#c5cbd2}.layers input{accent-color:#b3cce1;width:16px;height:16px}.scene[data-fallback="true"] .fallback{left:calc(50% + var(--fallback-x,0px));top:calc(45% + var(--fallback-y,0px))}
+@media(max-width:700px){.foreground{object-position:56% center}.scene[data-scene=garden] .front-title{bottom:35%;font-size:23vw}.scene[data-scene=garden] .copy{max-width:74%;bottom:16%;padding:8px}.scene[data-scene=garden] .back-title{right:var(--pad);font-size:24vw}}
+@media(prefers-reduced-motion:reduce){.foreground{transform:none}}
