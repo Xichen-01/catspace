@@ -1,0 +1,4 @@
+# VESPER — composition studies
+Three art-direction studies with the same fictional fragrance, source bottle and note content. A: open editorial folio. B: dark theatre/chiaroscuro. C: scent timeline. A shared HTML document intentionally supports direct controlled comparison rather than three independently branded websites. CSS layouts are independent; Canvas 2D lighting and scent state are shared. Reuses ../vesper/bottle.webp. The product is a 2D alpha asset, not true glass refraction or a 3D model. No real product, store or payment. Old versions unchanged.
+
+Tested via Chromium set_content with the exact source and identical bottle bytes embedded: 1440×900, 1024×768, 390×844, all layouts, note changes, pause, image load, horizontal overflow and runtime errors. A title/description bounding-box separation checked at desktop and tablet widths. Reduced-motion control verified. Hosted Pages not verified.
