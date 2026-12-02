@@ -1,0 +1,33 @@
+(()=>{'use strict';const $=id=>document.getElementById(id),canvas=$('organism'),stage=$('stage'),seq=$('sequence'),ctx=canvas.getContext('2d'),reduce=matchMedia('(prefers-reduced-motion: reduce)');if(!ctx){stage.dataset.fallback='true';$('motion').disabled=$('tempo').disabled=true;return}
+const clamp=(x,a,b)=>Math.min(b,Math.max(a,x)),mix=(a,b,p)=>a+(b-a)*p,ease=p=>p*p*(3-2*p);
+let W=1,H=1,D=1,progress=0,time=0,last=0,raf=0,paused=reduce.matches,speed=1,visible=true;
+const state={pointerX:0,pointerY:0};
+const chapters=[...document.querySelectorAll('.chapter')],nav=[...document.querySelectorAll('.chapters a')];
+const seeded=(i)=>{const q=Math.sin(i*127.1+7.19)*43758.5453;return q-Math.floor(q)};
+const particles=Array.from({length:95},(_,i)=>({x:seeded(i*3),y:seeded(i*3+1),size:.4+seeded(i*3+2)*1.9,drift:seeded(i+900)}));
+function pose(p,mobile){const a=mobile?[[.62,.46,.27],[.45,.47,.27],[.70,.46,.25]]:[[.72,.48,.33],[.29,.52,.36],[.76,.53,.30]];let i=Math.min(1,Math.floor(p)),q=ease(clamp(p-i,0,1));return a[i].map((x,k)=>mix(x,a[i+1][k],q))}
+function setProgress(){const top=seq.getBoundingClientRect().top,span=Math.max(1,seq.offsetHeight-stage.offsetHeight);progress=clamp(-top/span,0,1)*2;let i=Math.round(progress);nav.forEach((a,k)=>{if(k===i)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')});$('chapter-id').textContent=['I','II','III'][i]+' / III';$('progress').style.width=(progress/2*100).toFixed(1)+'%';if(paused||reduce.matches)draw();schedule()}
+function resize(){const r=stage.getBoundingClientRect();W=Math.max(1,r.width);H=Math.max(1,r.height);D=Math.min(devicePixelRatio||1,W<700?1.3:1.6);canvas.width=Math.round(W*D);canvas.height=Math.round(H*D);ctx.setTransform(D,0,0,D,0,0);draw()}
+function draw(){ctx.clearRect(0,0,W,H);const motion=reduce.matches?0:time;const p=reduce.matches?Math.round(progress):progress;let [cx,cy,scale]=pose(p,W<=720),s=Math.min(W,H)*scale;cx*=W;cy*=H;
+for(const q of particles){let x=(q.x*W+Math.sin(motion*.1+q.drift*6)*20+W)%W,y=(q.y*H-motion*(1+q.drift*5)+H*1000)%H;ctx.fillStyle='rgba(167,215,200,'+(.10+q.drift*.20)+')';ctx.beginPath();ctx.arc(x,y,q.size,0,Math.PI*2);ctx.fill()}
+ctx.save();ctx.translate(cx,cy);ctx.scale(s,s);ctx.rotate(-.10+.045*Math.sin(motion*.26));const breath=1+.035*Math.sin(motion*1.18),bell=.91*breath,top=-.82,bottom=-.10;
+const glow=ctx.createRadialGradient(0,-.35,.12,0,-.35,1.26);glow.addColorStop(0,'rgba(130,233,205,.23)');glow.addColorStop(.5,'rgba(73,170,162,.09)');glow.addColorStop(1,'rgba(50,145,150,0)');ctx.fillStyle=glow;ctx.fillRect(-1.4,-1.7,2.8,2.7);
+// Tendrils: depth groups, different lengths and independent curved motion.
+for(let i=0;i<49;i++){let u=i/48*2-1,seed=seeded(i+200),len=.70+seed*.93,root=u*.68*breath;let amp=.075+.08*seed;let tint=i%4===0?'209,223,160':'126,220,209';let grad=ctx.createLinearGradient(0,-.15,0,len);grad.addColorStop(0,'rgba('+tint+',.58)');grad.addColorStop(.55,'rgba('+tint+','+(.12+seed*.23)+')');grad.addColorStop(1,'rgba('+tint+',0)');ctx.strokeStyle=grad;ctx.lineWidth=(i%6===0?.0048:.0025);ctx.beginPath();for(let k=0;k<=56;k++){let t=k/56,y=bottom+t*len,x=root*(1-.30*t)+Math.sin(t*(5+seed*5)+motion*(.5+seed*.24)+i*.42)*amp*t+Math.sin(t*13-motion*.55+i)*.016*t;if(k===0)ctx.moveTo(x,y);else ctx.lineTo(x,y)}ctx.stroke()}
+// Bell silhouette and translucent volume.
+function outline(){ctx.beginPath();ctx.moveTo(-bell,bottom);ctx.bezierCurveTo(-bell*.99,-.58,-bell*.62,top,0,top);ctx.bezierCurveTo(bell*.62,top,bell*.99,-.58,bell,bottom);ctx.bezierCurveTo(bell*.68,.015,bell*.28,-.005,0,-.08);ctx.bezierCurveTo(-bell*.28,-.005,-bell*.68,.015,-bell,bottom);ctx.closePath()}
+let fill=ctx.createLinearGradient(0,top,0,.04);fill.addColorStop(0,'rgba(200,239,210,.69)');fill.addColorStop(.19,'rgba(106,199,191,.30)');fill.addColorStop(.62,'rgba(80,166,160,.12)');fill.addColorStop(.9,'rgba(151,233,211,.38)');fill.addColorStop(1,'rgba(241,236,178,.60)');outline();ctx.fillStyle=fill;ctx.fill();ctx.save();ctx.clip();
+for(let j=0;j<35;j++){let u=j/34*2-1;ctx.strokeStyle='rgba(185,236,218,'+(.11+.12*(1-Math.abs(u)))+')';ctx.lineWidth=.003;ctx.beginPath();ctx.moveTo(u*.08,top+.015);ctx.bezierCurveTo(u*.35,-.74,u*.86,-.39,u*bell,bottom);ctx.stroke()}
+for(let j=0;j<9;j++){let y=top+.07+j*.073,spread=bell*Math.sqrt(clamp(1-((y+.09)/.76)**2,0,1));ctx.strokeStyle='rgba(205,235,192,.08)';ctx.lineWidth=.004;ctx.beginPath();ctx.ellipse(0,y,spread,.055+j*.002,0,0,Math.PI);ctx.stroke()}
+for(let i=0;i<280;i++){let x=(seeded(i*2+500)*2-1)*bell,y=top+seeded(i*2+501)*.8;ctx.fillStyle=i%8===0?'rgba(237,237,188,.50)':'rgba(164,225,211,.18)';ctx.beginPath();ctx.arc(x,y,.0018+seeded(i+1100)*.004,0,Math.PI*2);ctx.fill()}ctx.restore();
+outline();ctx.strokeStyle='rgba(209,246,220,.75)';ctx.lineWidth=.007;ctx.stroke();ctx.beginPath();ctx.ellipse(0,bottom,bell,.115,0,0,Math.PI*2);ctx.strokeStyle='rgba(211,240,192,.6)';ctx.lineWidth=.005;ctx.stroke();
+// Flowing central oral arms, layered light filaments.
+for(let i=0;i<5;i++){let x=(i-2)*.105;ctx.strokeStyle='rgba(220,232,173,.26)';ctx.lineWidth=.026;ctx.beginPath();ctx.moveTo(x,-.14);ctx.bezierCurveTo(x+.20*Math.sin(motion*.55+i),.26,x-.16,.56,x+.11*Math.cos(motion*.45+i),.89);ctx.stroke();ctx.strokeStyle='rgba(218,245,215,.55)';ctx.lineWidth=.005;ctx.stroke()}
+ctx.restore()}
+function schedule(){if(!raf&&visible&&!document.hidden&&!paused&&!reduce.matches)raf=requestAnimationFrame(frame)}
+function frame(now){raf=0;if(paused||reduce.matches||document.hidden||!visible){last=0;return}const dt=last?Math.min(.05,(now-last)/1000):.016;last=now;time+=dt*speed;draw();schedule()}
+function updateMotion(){paused=reduce.matches||paused;$('motion').disabled=reduce.matches;$('motion').textContent=reduce.matches?'减少动态已启用':paused?'恢复呼吸':'暂停呼吸';$('motion').setAttribute('aria-pressed',String(paused));if(paused){cancelAnimationFrame(raf);raf=0;last=0;draw()}else schedule()}
+$('motion').addEventListener('click',()=>{paused=!paused;updateMotion()});$('tempo').addEventListener('input',e=>{speed=Number(e.target.value)/100;$('speed').textContent=speed.toFixed(1)+'×';draw()});addEventListener('scroll',setProgress,{passive:true});addEventListener('resize',()=>{resize();setProgress()},{passive:true});document.addEventListener('visibilitychange',()=>{cancelAnimationFrame(raf);raf=0;last=0;if(!document.hidden){draw();schedule()}});
+if('IntersectionObserver'in window)new IntersectionObserver(es=>{visible=es[0].isIntersecting;if(!visible){cancelAnimationFrame(raf);raf=last=0}else{draw();schedule()}}).observe(seq);
+reduce.addEventListener?.('change',()=>{paused=reduce.matches;updateMotion();draw()});resize();setProgress();updateMotion();
+})();

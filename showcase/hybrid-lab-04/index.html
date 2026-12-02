@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#071c22"><title>PELAGIC — A living light</title><link rel="stylesheet" href="style.css"></head>
+<body><header class="mast"><a class="brand" href="#origin">PELAGIC<span>.</span></a><span class="mast-note">深海光影 · 数字自然研究 / 004</span><button id="motion" aria-pressed="false">暂停呼吸</button></header>
+<main id="story">
+<div class="sequence" id="sequence">
+<div class="stage" id="stage" aria-hidden="true"><div class="water"></div><canvas id="organism"></canvas><div class="depth-line"></div><div class="chapter-id" id="chapter-id">I / III</div></div>
+<section class="chapter origin" id="origin" data-index="0"><div class="content"><span class="eyebrow">I — THE DESCENT</span><h1>Light<br><i>below.</i></h1><div class="body-copy"><span class="cn-title">光，生于深处。</span><p>当阳光无法抵达，海洋依然没有陷入绝对的黑暗。生命以自己的方式发光。</p><a href="#form" class="next">向深处探索 <span>↓</span></a></div></div><span class="side-caption">一件由代码绘制的虚构浮游生物<br>非科学标本 / INTERPRETIVE STUDY</span></section>
+<section class="chapter form" id="form" data-index="1"><div class="content"><span class="eyebrow">II — ANATOMY OF LIGHT</span><h2>Softness<br><i>is a form.</i></h2><p>没有坚硬的骨骼，形态依然存在。透明的伞体、层叠的丝状触须，以及随运动改变的轮廓，构成一种柔软的秩序。</p><div class="specimen"><span>01</span> 伞体 / Bell <span>02</span> 触须 / Filaments</div></div></section>
+<section class="chapter rhythm" id="rhythm" data-index="2"><div class="content"><span class="eyebrow">III — A LIVING RHYTHM</span><h2>Nothing<br>stands <i>still.</i></h2><p>形态不是一个固定答案，而是一段持续发生的过程。调节呼吸速度，观察光、曲线和空间之间的变化。</p><div class="tempo"><label for="tempo">呼吸速度 <output id="speed">1.0×</output></label><input id="tempo" type="range" min="0" max="180" value="100" aria-label="呼吸速度"></div><a class="next" href="#origin">重新下潜 <span>↑</span></a></div></section>
+</div>
+<footer><span>PELAGIC / 自然艺术实验 004</span><span>原创程序图形 · 虚构生物 · 非科学重建</span><a href="../hybrid-lab-03/">上一版本 ↗</a></footer></main>
+<nav class="chapters" aria-label="章节"><a href="#origin" aria-current="true"><span>I</span><small>下潜</small></a><a href="#form"><span>II</span><small>形态</small></a><a href="#rhythm"><span>III</span><small>节律</small></a><div class="progress"><i id="progress"></i></div></nav>
+<noscript><p style="padding:20px">需要 JavaScript 才能显示实时浮游生物；正文仍可阅读。</p></noscript><script src="motion.js" defer></script></body></html>
